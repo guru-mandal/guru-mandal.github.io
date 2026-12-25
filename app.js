@@ -123,18 +123,24 @@ const APPS = [
   },
 ];
 
-// Theme
+// Theme (safe against restricted storage)
 const root = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
+function readStorage(key, fallback) {
+  try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+}
+function writeStorage(key, val) {
+  try { localStorage.setItem(key, val); } catch { /* ignore */ }
+}
 function applyTheme(theme) {
   root.setAttribute("data-theme", theme);
-  localStorage.setItem("orvi_apps_theme", theme);
+  writeStorage("orvi_apps_theme", theme);
   if (themeIcon) themeIcon.textContent = theme === "light" ? "☾" : "☀";
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", theme === "light" ? "#f4f6fa" : "#040509");
 }
-applyTheme(localStorage.getItem("orvi_apps_theme") || "dark");
+applyTheme(readStorage("orvi_apps_theme", "dark"));
 themeToggle?.addEventListener("click", () => {
   applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light");
 });
@@ -181,10 +187,10 @@ const lbModal = document.getElementById("lightboxModal");
 
 function escapeHtml(str) {
   return String(str)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 function iconMarkup(app, sizeClass = "") {
@@ -211,9 +217,12 @@ function totalDownloadsFor(rel) {
 
 function updateCounts() {
   const liveCount = APPS.filter((a) => releaseCache.has(a.id)).length;
-  document.getElementById("countAll").textContent = String(APPS.length);
-  document.getElementById("countLive").textContent = String(liveCount);
-  document.getElementById("countSoon").textContent = String(APPS.length - liveCount);
+  const elAll = document.getElementById("countAll");
+  const elLive = document.getElementById("countLive");
+  const elSoon = document.getElementById("countSoon");
+  if (elAll) elAll.textContent = String(APPS.length);
+  if (elLive) elLive.textContent = String(liveCount);
+  if (elSoon) elSoon.textContent = String(APPS.length - liveCount);
 }
 
 function applyAccent(idx) {
@@ -622,6 +631,7 @@ showcaseEl?.addEventListener("touchend", (e) => {
 
 // Hydrate Live Releases
 async function hydrateLiveReleases() {
+  let changed = false;
   const publicApps = APPS.filter((a) => a.publicRepo && a.repo);
   await Promise.allSettled(
     publicApps.map(async (app) => {
@@ -639,18 +649,25 @@ async function hydrateLiveReleases() {
           url: a.browser_download_url,
         }));
       if (apks.length === 0) return;
-      releaseCache.set(app.id, {
+      const prev = releaseCache.get(app.id);
+      const next = {
         version: data.tag_name,
         date: (data.published_at || "").slice(0, 10),
         releaseUrl: data.html_url,
         assets: apks,
-      });
+      };
+      if (!prev || prev.version !== next.version || totalDownloadsFor(prev) !== totalDownloadsFor(next)) {
+        changed = true;
+      }
+      releaseCache.set(app.id, next);
     })
   );
-  updateCounts();
-  renderSlides();
-  renderDrawerList();
-  restartTimer();
+  if (changed) {
+    updateCounts();
+    renderSlides();
+    renderDrawerList();
+    restartTimer();
+  }
 }
 
 updateCounts();
