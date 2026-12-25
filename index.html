@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orvi Apps — Premium Ad-Free Android Suite by Guru Mandal</title>
-  <meta name="description" content="Official hub for Orvi Android apps — OrviTube Pro, Orvi Player Pro, Orvi PDF Reader, Orvi Music & Orvix Browser. Zero ads, fast builds, direct GitHub Releases." />
-  <meta name="theme-color" content="#05060a" />
+  <title>Orvi Apps — Premium Android Suite by Guru Mandal</title>
+  <meta name="description" content="Official full-screen showcase for Orvi Android apps — OrviTube Pro, Orvi Player Pro, Orvi PDF Reader, Orvi Music & Orvix Browser. Zero ads, fast builds, direct GitHub Releases." />
+  <meta name="theme-color" content="#040509" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,175 +13,112 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Layered Cinematic Backdrop -->
   <div class="ambient" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+    <div class="slider-glow" id="sliderGlow"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-vignette"></div>
   </div>
-  <div class="bg-grid" aria-hidden="true"></div>
 
-  <!-- Floating Glass Header -->
-  <header class="topbar" id="topbar">
+  <!-- Minimal Floating Glass Header -->
+  <header class="topbar">
     <div class="topbar-pill">
-      <a href="#" class="brand">
+      <a href="#" class="brand" aria-label="Orvi Apps Home">
         <img src="favicon.svg" alt="Orvi logo" class="brand-logo" />
         <span class="brand-text">ORVI<span class="brand-dot">.</span></span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#showcase">Showcase</a>
-        <a href="#apps">All Apps</a>
-        <a href="#why">Why Orvi</a>
-        <a href="#install">Install</a>
-      </nav>
+
+      <div class="topbar-center mono" id="slideCounter">01 / 05</div>
+
       <div class="topbar-right">
-        <a href="https://github.com/guru-mandal" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub Profile" title="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.34 9.34 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>
-        </a>
-        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle theme">
-          <span class="theme-icon" id="themeIcon">☀</span>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Theme">
+          <span id="themeIcon">☀</span>
+        </button>
+        <button id="menuToggle" class="icon-btn menu-btn" type="button" aria-label="Open menu and app lineup" aria-expanded="false" aria-controls="lineupDrawer" title="App Lineup &amp; Menu">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5.5" r="2" />
+            <circle cx="12" cy="12" r="2" />
+            <circle cx="12" cy="18.5" r="2" />
+          </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- Full-Screen Auto-Sliding App Showcase -->
-    <section class="fullscreen-slider" id="showcase" aria-roledescription="carousel" aria-label="Featured Orvi apps">
-      <div class="slider-glow" id="sliderGlow" aria-hidden="true"></div>
+  <!-- Pure Full-Screen Auto-Sliding Showcase -->
+  <main class="stage">
+    <section class="fullscreen-slider" id="showcase" aria-roledescription="carousel" aria-label="Orvi apps showcase">
       <div class="slides-viewport" id="slidesViewport"></div>
 
-      <button class="slide-arrow slide-prev" id="slidePrev" type="button" aria-label="Previous app">&lsaquo;</button>
-      <button class="slide-arrow slide-next" id="slideNext" type="button" aria-label="Next app">&rsaquo;</button>
+      <button class="slide-arrow slide-prev" id="slidePrev" type="button" aria-label="Previous app">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button class="slide-arrow slide-next" id="slideNext" type="button" aria-label="Next app">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
 
-      <div class="slider-controls">
+      <!-- Bottom Centered Progress Dots (no play/pause) -->
+      <div class="slider-bottom">
         <div class="slider-dots" id="sliderDots" role="tablist" aria-label="Choose app slide"></div>
-        <button class="autoplay-btn" id="autoplayToggle" type="button" aria-label="Pause auto-slide" title="Pause / Resume">
-          <span id="autoplayIcon">❚❚</span>
-        </button>
-      </div>
-
-      <a href="#apps" class="scroll-cue" aria-label="Scroll to all apps">
-        <span>Scroll for all apps</span>
-        <span class="scroll-chevron">&darr;</span>
-      </a>
-    </section>
-
-    <!-- All Apps Directory -->
-    <section id="apps" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker mono">DIRECTORY</span>
-          <h2>The Orvi App Lineup</h2>
-          <p>Auto-synced with GitHub Releases so every download link stays fresh.</p>
-        </div>
-
-        <div class="controls reveal">
-          <div class="filter-tabs" role="tablist" aria-label="Filter apps">
-            <button class="tab-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All <span class="tab-count" id="countAll">5</span></button>
-            <button class="tab-btn" type="button" data-filter="available" role="tab" aria-selected="false">Live <span class="tab-count" id="countLive">2</span></button>
-            <button class="tab-btn" type="button" data-filter="soon" role="tab" aria-selected="false">Coming Soon <span class="tab-count" id="countSoon">3</span></button>
-          </div>
-          <div class="search-wrap">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="7" />
-              <line x1="20" y1="20" x2="16.2" y2="16.2" />
-            </svg>
-            <input id="searchInput" type="search" placeholder="Search video, music, pdf, browser..." autocomplete="off" />
-          </div>
-        </div>
-
-        <div class="apps-grid" id="appsGrid"></div>
-        <p id="emptyState" class="empty-state hidden">No apps match your search query.</p>
-      </div>
-    </section>
-
-    <!-- Why Orvi Bento -->
-    <section id="why" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker mono">PRINCIPLES</span>
-          <h2>Engineered differently</h2>
-        </div>
-        <div class="bento-grid">
-          <div class="bento-card reveal">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <h3>Zero Ads. Zero Trackers.</h3>
-            <p>Every Orvi app is built for clean, distraction-free daily use — no popups, no telemetry, no dark patterns.</p>
-          </div>
-          <div class="bento-card reveal">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            </div>
-            <h3>ABI-Split Lean APKs</h3>
-            <p>Dedicated <code>arm64-v8a</code> builds keep installs compact, fast, and tailored for modern Android hardware.</p>
-          </div>
-          <div class="bento-card reveal">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <h3>Direct GitHub Releases</h3>
-            <p>No shady mirrors or repackaged APKs. Every button pulls directly from official GitHub Releases in real time.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Install Guide -->
-    <section id="install" class="section section-last">
-      <div class="container">
-        <div class="install-shell reveal">
-          <div class="install-intro">
-            <span class="section-kicker mono">QUICK SETUP</span>
-            <h2>Install in 30 seconds</h2>
-            <p>Most Android devices from 2018 onwards use <code>arm64-v8a</code>. Pick <code>universal</code> if you're unsure.</p>
-          </div>
-          <div class="steps-col">
-            <div class="step-row">
-              <span class="step-num">01</span>
-              <div>
-                <h3>Choose your architecture</h3>
-                <p>Hit <strong>Download APK</strong> on any live app and select <code>arm64-v8a</code> for the smallest footprint.</p>
-              </div>
-            </div>
-            <div class="step-row">
-              <span class="step-num">02</span>
-              <div>
-                <h3>Approve installation</h3>
-                <p>Tap the downloaded <code>.apk</code> and allow <strong>Install unknown apps</strong> for your browser when prompted.</p>
-              </div>
-            </div>
-            <div class="step-row">
-              <span class="step-num">03</span>
-              <div>
-                <h3>Always current</h3>
-                <p>Bookmark this hub — version numbers, file sizes, and links refresh automatically whenever a release ships.</p>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="favicon.svg" alt="" class="footer-logo" />
+  <!-- 3-Dot Menu / App Lineup Glass Drawer -->
+  <aside id="lineupDrawer" class="drawer hidden" aria-hidden="true" aria-label="App lineup menu">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
         <div>
-          <strong>ORVI APPS</strong>
-          <span>Crafted by Guru Mandal</span>
+          <span class="drawer-kicker mono">ORVI SUITE</span>
+          <h2>App Lineup</h2>
         </div>
+        <button class="modal-close" type="button" data-close-drawer aria-label="Close menu">&times;</button>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/guru-mandal" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/guru-mandal/OrviTube-Pro/releases" target="_blank" rel="noopener">OrviTube Releases</a>
-        <a href="https://github.com/guru-mandal/Orvi-Player-Pro/releases" target="_blank" rel="noopener">Player Pro Releases</a>
-        <a href="https://github.com/guru-mandal/Orvi-PDF-Reader" target="_blank" rel="noopener">PDF Reader</a>
+
+      <div class="drawer-search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="20" y1="20" x2="16.2" y2="16.2" />
+        </svg>
+        <input id="drawerSearch" type="search" placeholder="Search apps..." autocomplete="off" />
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Filter apps">
+        <button class="tab-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All <span id="countAll">5</span></button>
+        <button class="tab-btn" type="button" data-filter="available" role="tab" aria-selected="false">Live <span id="countLive">2</span></button>
+        <button class="tab-btn" type="button" data-filter="soon" role="tab" aria-selected="false">Soon <span id="countSoon">3</span></button>
+      </div>
+
+      <div class="drawer-list" id="drawerList"></div>
+
+      <div class="drawer-divider"></div>
+
+      <div class="drawer-quick-links">
+        <button type="button" class="drawer-link" id="openInstallBtn">
+          <span>Install Guide</span>
+          <span class="mono">01—03</span>
+        </button>
+        <a class="drawer-link" href="https://github.com/guru-mandal" target="_blank" rel="noopener">
+          <span>GitHub Profile</span>
+          <span>&nearr;</span>
+        </a>
+        <a class="drawer-link" href="https://github.com/guru-mandal/OrviTube-Pro/releases" target="_blank" rel="noopener">
+          <span>OrviTube Releases</span>
+          <span>&nearr;</span>
+        </a>
+        <a class="drawer-link" href="https://github.com/guru-mandal/Orvi-Player-Pro/releases" target="_blank" rel="noopener">
+          <span>Player Pro Releases</span>
+          <span>&nearr;</span>
+        </a>
+      </div>
+
+      <div class="drawer-footer">
+        <span class="pulse-dot"></span>
+        <span>Zero ads &bull; Direct GitHub Releases &bull; Guru Mandal</span>
       </div>
     </div>
-  </footer>
+  </aside>
 
   <!-- ABI Download Modal -->
   <div id="downloadModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -194,7 +131,7 @@
         </div>
         <button class="modal-close" type="button" data-close-modal aria-label="Close dialog">&times;</button>
       </div>
-      <p class="modal-desc">Choose the APK matching your device architecture. Pick <strong>arm64-v8a</strong> for modern phones.</p>
+      <p class="modal-desc">Pick the APK architecture matching your phone. Most devices (2018+) use <strong>arm64-v8a</strong>.</p>
       <div class="abi-list" id="abiList"></div>
       <div class="modal-footer">
         <div class="modal-footer-left">
@@ -202,6 +139,47 @@
           <button id="copyReleaseBtn" type="button" class="btn btn-ghost">Copy Link</button>
         </div>
         <button type="button" class="btn btn-secondary" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install Guide Modal -->
+  <div id="installModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="modal-backdrop" data-close-install></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker mono">QUICK SETUP</span>
+          <h3 id="installTitle">Install in 30 seconds</h3>
+        </div>
+        <button class="modal-close" type="button" data-close-install aria-label="Close install guide">&times;</button>
+      </div>
+      <div class="install-steps">
+        <div class="step-row">
+          <span class="step-num">01</span>
+          <div>
+            <strong>Pick your APK</strong>
+            <p>Tap <em>Download arm64 APK</em> (recommended for 2018+ phones) or <em>All APKs → universal</em> if unsure.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">02</span>
+          <div>
+            <strong>Allow unknown apps</strong>
+            <p>Open the downloaded <code>.apk</code> and enable <em>Install unknown apps</em> for your browser if prompted.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">03</span>
+          <div>
+            <strong>Always up to date</strong>
+            <p>Version numbers, sizes &amp; links sync automatically from official GitHub Releases.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span></span>
+        <button type="button" class="btn btn-secondary" data-close-install>Got it</button>
       </div>
     </div>
   </div>

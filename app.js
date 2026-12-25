@@ -1,5 +1,5 @@
 const OWNER = "guru-mandal";
-const SLIDE_DURATION = 5000;
+const SLIDE_DURATION = 3000;
 
 const APPS = [
   {
@@ -8,16 +8,15 @@ const APPS = [
     category: "Video & Music",
     repo: "OrviTube-Pro",
     publicRepo: true,
-    featured: true,
     accent: "linear-gradient(135deg, #ff2d3b 0%, #b91c1c 100%)",
     accentHex: "#ff2d3b",
-    glow: "rgba(255, 45, 59, 0.32)",
+    glow: "rgba(255, 45, 59, 0.36)",
     glow2: "rgba(185, 28, 28, 0.16)",
     iconUrl: null,
     iconSvg: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12 8 5.2z"/></svg>`,
     description:
-      "Ad-free Android video & music client with OrviTune, synced lyrics, karaoke, spatial audio, Shorts, downloads, background/PiP playback, Android Auto & casting.",
-    features: ["OrviTune", "Synced Lyrics", "Background / PiP", "Downloads", "Android Auto"],
+      "Ad-free video & music client with OrviTune, synced lyrics, karaoke, spatial audio, Shorts, downloads, PiP playback & Android Auto.",
+    features: ["OrviTune", "Synced Lyrics", "PiP Mode", "Downloads"],
     screenshots: [
       { label: "OrviTube Pro — Music Player", url: "https://raw.githubusercontent.com/guru-mandal/OrviTube-Pro/main/docs/screenshots/music-player.webp" },
       { label: "OrviTube Pro — Search & Video", url: "https://raw.githubusercontent.com/guru-mandal/OrviTube-Pro/main/docs/screenshots/video-search.webp" },
@@ -41,15 +40,14 @@ const APPS = [
     category: "Media & IPTV",
     repo: "Orvi-Player-Pro",
     publicRepo: true,
-    featured: true,
     accent: "linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)",
     accentHex: "#3b82f6",
-    glow: "rgba(59, 130, 246, 0.32)",
-    glow2: "rgba(79, 70, 229, 0.16)",
+    glow: "rgba(59, 130, 246, 0.36)",
+    glow2: "rgba(79, 70, 229, 0.18)",
     iconUrl: "https://raw.githubusercontent.com/guru-mandal/Orvi-Player-Pro/master/website/public/icon-192.png",
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none"/></svg>`,
     description:
-      "Modern ad-free Android video, music & IPTV player powered by libmpv — 4K HDR playback, dynamic album themes, 10-band EQ & Xtream/M3U Live TV.",
+      "Next-gen Android video, music & IPTV player powered by libmpv — 4K HDR playback, dynamic album themes, 10-band EQ & Xtream/M3U Live TV.",
     features: ["libmpv 4K HDR", "IPTV / M3U", "10-Band EQ", "Dynamic Theme"],
     screenshots: [
       { label: "Orvi Player Pro — Home", url: "https://raw.githubusercontent.com/guru-mandal/Orvi-Player-Pro/master/docs/screenshots/home.webp" },
@@ -75,11 +73,10 @@ const APPS = [
     category: "Productivity",
     repo: "Orvi-PDF-Reader",
     publicRepo: true,
-    featured: false,
     accent: "linear-gradient(135deg, #059669 0%, #0d9488 100%)",
     accentHex: "#10b981",
-    glow: "rgba(16, 185, 129, 0.28)",
-    glow2: "rgba(13, 148, 136, 0.15)",
+    glow: "rgba(16, 185, 129, 0.34)",
+    glow2: "rgba(13, 148, 136, 0.16)",
     iconUrl: null,
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
     description:
@@ -94,16 +91,15 @@ const APPS = [
     category: "Music & Audio",
     repo: null,
     publicRepo: false,
-    featured: false,
     accent: "linear-gradient(135deg, #7c3aed 0%, #ec4899 100%)",
     accentHex: "#a855f7",
-    glow: "rgba(168, 85, 247, 0.3)",
-    glow2: "rgba(236, 72, 153, 0.16)",
+    glow: "rgba(168, 85, 247, 0.36)",
+    glow2: "rgba(236, 72, 153, 0.18)",
     iconUrl: null,
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
     description:
       "Dot-matrix music & HD video reels player with 8D Audio Lab, 5-source synced lyrics, Song DNA & custom theme studio.",
-    features: ["8D Audio Lab", "HD Video Reels", "Synced Lyrics", "Custom Themes"],
+    features: ["8D Audio Lab", "HD Reels", "Synced Lyrics", "Custom Themes"],
     screenshots: [],
     fallbackRelease: null,
   },
@@ -113,11 +109,10 @@ const APPS = [
     category: "Browser",
     repo: null,
     publicRepo: false,
-    featured: false,
     accent: "linear-gradient(135deg, #f97316 0%, #e11d48 100%)",
     accentHex: "#f97316",
-    glow: "rgba(249, 115, 22, 0.3)",
-    glow2: "rgba(225, 29, 72, 0.16)",
+    glow: "rgba(249, 115, 22, 0.36)",
+    glow2: "rgba(225, 29, 72, 0.18)",
     iconUrl: null,
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>`,
     description:
@@ -137,14 +132,14 @@ function applyTheme(theme) {
   localStorage.setItem("orvi_apps_theme", theme);
   if (themeIcon) themeIcon.textContent = theme === "light" ? "☾" : "☀";
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "light" ? "#f6f7fb" : "#05060a");
+  if (meta) meta.setAttribute("content", theme === "light" ? "#f4f6fa" : "#040509");
 }
 applyTheme(localStorage.getItem("orvi_apps_theme") || "dark");
 themeToggle?.addEventListener("click", () => {
   applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light");
 });
 
-// Toast helper
+// Toast
 let toastTimer = null;
 function showToast(msg) {
   const el = document.getElementById("toast");
@@ -160,25 +155,29 @@ const releaseCache = new Map();
 APPS.forEach((app) => {
   if (app.fallbackRelease) releaseCache.set(app.id, app.fallbackRelease);
 });
+
+let slideIndex = 0;
+let slideTimer = null;
+let overlayPaused = false;
 let currentFilter = "all";
 let currentQuery = "";
 let activeReleaseUrl = "";
 
-const appsGrid = document.getElementById("appsGrid");
+// Elements
 const showcaseEl = document.getElementById("showcase");
 const slidesViewport = document.getElementById("slidesViewport");
 const sliderDots = document.getElementById("sliderDots");
 const sliderGlow = document.getElementById("sliderGlow");
-const autoplayToggle = document.getElementById("autoplayToggle");
-const autoplayIcon = document.getElementById("autoplayIcon");
-const emptyState = document.getElementById("emptyState");
-const searchInput = document.getElementById("searchInput");
+const slideCounter = document.getElementById("slideCounter");
 
-let slideIndex = 0;
-let slideTimer = null;
-let userPaused = false;
-let hoverPaused = false;
-let modalPaused = false;
+const lineupDrawer = document.getElementById("lineupDrawer");
+const menuToggle = document.getElementById("menuToggle");
+const drawerList = document.getElementById("drawerList");
+const drawerSearch = document.getElementById("drawerSearch");
+
+const downloadModal = document.getElementById("downloadModal");
+const installModal = document.getElementById("installModal");
+const lbModal = document.getElementById("lightboxModal");
 
 function escapeHtml(str) {
   return String(str)
@@ -210,25 +209,24 @@ function totalDownloadsFor(rel) {
   return rel.assets.reduce((acc, a) => acc + (a.downloads || 0), 0);
 }
 
-function updateStats() {
+function updateCounts() {
   const liveCount = APPS.filter((a) => releaseCache.has(a.id)).length;
-  const soonCount = APPS.length - liveCount;
-  const elAll = document.getElementById("countAll");
-  const elLive = document.getElementById("countLive");
-  const elSoon = document.getElementById("countSoon");
-  if (elAll) elAll.textContent = String(APPS.length);
-  if (elLive) elLive.textContent = String(liveCount);
-  if (elSoon) elSoon.textContent = String(soonCount);
+  document.getElementById("countAll").textContent = String(APPS.length);
+  document.getElementById("countLive").textContent = String(liveCount);
+  document.getElementById("countSoon").textContent = String(APPS.length - liveCount);
 }
 
-function attachSpotlight(container) {
-  container.querySelectorAll(".app-card").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
-    });
-  });
+function applyAccent(idx) {
+  const app = APPS[idx];
+  if (!app) return;
+  root.style.setProperty("--slide-accent", app.accentHex);
+  if (sliderGlow) {
+    sliderGlow.style.setProperty("--slide-glow", app.glow);
+    sliderGlow.style.setProperty("--slide-glow-2", app.glow2);
+  }
+  if (slideCounter) {
+    slideCounter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(APPS.length).padStart(2, "0")}`;
+  }
 }
 
 function renderSlides() {
@@ -241,18 +239,16 @@ function renderSlides() {
       : null;
     const dlCount = totalDownloadsFor(rel);
     const shot = app.screenshots[0];
-    const numLabel = `${String(i + 1).padStart(2, "0")} / ${String(APPS.length).padStart(2, "0")}`;
 
     return `
-      <article class="app-slide ${i === slideIndex ? "active" : ""}" style="--slide-accent:${app.accentHex}" data-slide-idx="${i}">
+      <article class="app-slide ${i === slideIndex ? "active" : ""}" style="--slide-accent:${app.accentHex};--slide-glow:${app.glow}" data-slide-idx="${i}">
         <div class="slide-copy">
-          <div class="slide-index">
-            <span class="slide-num">${numLabel}</span>
-            ${isLive ? `<span class="badge badge-live">● LIVE</span>` : `<span class="badge badge-soon">COMING SOON</span>`}
+          <div class="slide-badges">
+            ${isLive ? `<span class="badge badge-live"><span class="pulse-dot"></span> LIVE</span>` : `<span class="badge badge-soon">COMING SOON</span>`}
             ${isLive ? `<span class="badge badge-version">${escapeHtml(rel.version)}</span>` : ""}
           </div>
           <div class="slide-brand-row">
-            ${iconMarkup(app, "sm")}
+            ${iconMarkup(app)}
             <span class="slide-cat">${escapeHtml(app.category)}</span>
           </div>
           <h1 class="slide-title">${escapeHtml(app.name)}</h1>
@@ -268,7 +264,7 @@ function renderSlides() {
                     <span>Download arm64 APK</span>
                   </a>
                   <button class="btn btn-glass btn-lg" type="button" data-open-download="${app.id}">All APKs</button>`
-                : `<button class="btn btn-glass btn-lg" type="button" disabled style="opacity:0.65;cursor:not-allowed">Coming Soon</button>`
+                : `<button class="btn btn-glass btn-lg" type="button" disabled style="opacity:0.62;cursor:not-allowed">Coming Soon</button>`
             }
             ${
               app.publicRepo && app.repo
@@ -277,16 +273,18 @@ function renderSlides() {
             }
           </div>
           <div class="slide-meta-line">
-            ${isLive ? `arm64-v8a: ${best.sizeMB.toFixed(1)} MB &bull; ${rel.date} &bull; ${dlCount} downloads` : app.publicRepo ? "Public source &bull; Release pending" : "In active development"}
+            ${isLive ? `arm64-v8a &bull; ${best.sizeMB.toFixed(1)} MB &bull; ${rel.date} &bull; ${dlCount} downloads` : app.publicRepo ? "Open source &bull; Release pending" : "In active development"}
           </div>
         </div>
 
         <div class="slide-visual">
+          <div class="visual-halo"></div>
           ${
             shot
               ? `<button type="button" class="slide-phone" data-lightbox-app="${app.id}" data-lightbox-index="0" aria-label="Preview ${escapeHtml(app.name)} screenshots">
                   <div class="phone-notch"></div>
                   <img src="${shot.url}" alt="${escapeHtml(shot.label)}" loading="${i < 2 ? "eager" : "lazy"}" />
+                  <span class="tap-preview-pill">Tap to preview (${app.screenshots.length})</span>
                 </button>`
               : `<div class="slide-showcase-card">
                   <div class="slide-showcase-icon" style="background:${app.accent}">${app.iconSvg}</div>
@@ -305,95 +303,23 @@ function renderSlides() {
   ).join("");
 
   sliderDots.querySelectorAll("[data-go-slide]").forEach((dot) => {
-    dot.addEventListener("click", () => goToSlide(Number(dot.dataset.goSlide), true));
+    dot.addEventListener("click", () => goToSlide(Number(dot.dataset.goSlide)));
+  });
+  slidesViewport.querySelectorAll("[data-open-download]").forEach((btn) => {
+    btn.addEventListener("click", () => openDownloadModal(btn.dataset.openDownload));
+  });
+  slidesViewport.querySelectorAll("[data-lightbox-app]").forEach((btn) => {
+    btn.addEventListener("click", () => openLightbox(btn.dataset.lightboxApp, Number(btn.dataset.lightboxIndex || 0)));
   });
 
-  bindCardActions(slidesViewport);
-  applySlideGlow(slideIndex);
-  syncAutoplayUI();
+  applyAccent(slideIndex);
+  syncProgressUI();
 }
 
-function applySlideGlow(idx) {
-  const app = APPS[idx];
-  if (!sliderGlow || !app) return;
-  sliderGlow.style.setProperty("--slide-glow", app.glow);
-  sliderGlow.style.setProperty("--slide-glow-2", app.glow2);
-}
-
-function isAutoplayActive() {
-  return !userPaused && !hoverPaused && !modalPaused && !document.hidden;
-}
-
-function syncAutoplayUI() {
-  if (autoplayIcon) autoplayIcon.textContent = userPaused ? "▶" : "❚❚";
-  if (autoplayToggle) autoplayToggle.setAttribute("aria-label", userPaused ? "Resume auto-slide" : "Pause auto-slide");
-  const dots = sliderDots?.querySelectorAll(".slide-dot") || [];
-  dots.forEach((dot, i) => {
-    dot.classList.remove("running", "paused");
-    if (i === slideIndex) {
-      // Restart CSS progress bar cleanly
-      void dot.offsetWidth;
-      dot.classList.add(isAutoplayActive() ? "running" : "paused");
-    }
-  });
-}
-
-function restartTimer() {
-  clearTimeout(slideTimer);
-  syncAutoplayUI();
-  if (!isAutoplayActive()) return;
-  slideTimer = setTimeout(() => {
-    goToSlide((slideIndex + 1) % APPS.length, false);
-  }, SLIDE_DURATION);
-}
-
-function goToSlide(nextIdx, fromUser = false) {
-  const prevIdx = slideIndex;
-  slideIndex = (nextIdx + APPS.length) % APPS.length;
-  const slides = slidesViewport?.querySelectorAll(".app-slide") || [];
-  slides.forEach((el, i) => {
-    el.classList.remove("active", "prev-exit");
-    if (i === prevIdx && prevIdx !== slideIndex) el.classList.add("prev-exit");
-    if (i === slideIndex) el.classList.add("active");
-  });
-  const dots = sliderDots?.querySelectorAll(".slide-dot") || [];
-  dots.forEach((dot, i) => {
-    dot.classList.toggle("active", i === slideIndex);
-    dot.setAttribute("aria-selected", String(i === slideIndex));
-  });
-  applySlideGlow(slideIndex);
-  if (fromUser || isAutoplayActive()) restartTimer();
-}
-
-document.getElementById("slidePrev")?.addEventListener("click", () => goToSlide(slideIndex - 1, true));
-document.getElementById("slideNext")?.addEventListener("click", () => goToSlide(slideIndex + 1, true));
-autoplayToggle?.addEventListener("click", () => {
-  userPaused = !userPaused;
-  restartTimer();
-});
-
-showcaseEl?.addEventListener("mouseenter", () => { hoverPaused = true; restartTimer(); });
-showcaseEl?.addEventListener("mouseleave", () => { hoverPaused = false; restartTimer(); });
-document.addEventListener("visibilitychange", () => restartTimer());
-
-// Touch swipe support on full-screen slider
-let touchStartX = 0;
-let touchStartY = 0;
-showcaseEl?.addEventListener("touchstart", (e) => {
-  touchStartX = e.changedTouches[0].clientX;
-  touchStartY = e.changedTouches[0].clientY;
-}, { passive: true });
-showcaseEl?.addEventListener("touchend", (e) => {
-  const dx = e.changedTouches[0].clientX - touchStartX;
-  const dy = e.changedTouches[0].clientY - touchStartY;
-  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
-    goToSlide(dx < 0 ? slideIndex + 1 : slideIndex - 1, true);
-  }
-}, { passive: true });
-
-function renderApps() {
+function renderDrawerList() {
+  if (!drawerList) return;
   const q = currentQuery.trim().toLowerCase();
-  const filtered = APPS.filter((app) => {
+  const filtered = APPS.map((app, idx) => ({ app, idx })).filter(({ app }) => {
     const isLive = releaseCache.has(app.id);
     if (currentFilter === "available" && !isLive) return false;
     if (currentFilter === "soon" && isLive) return false;
@@ -402,82 +328,156 @@ function renderApps() {
     return hay.includes(q);
   });
 
-  appsGrid.innerHTML = "";
-  emptyState.classList.toggle("hidden", filtered.length > 0);
-
-  for (const app of filtered) {
-    const rel = releaseCache.get(app.id);
-    const isLive = Boolean(rel && rel.assets.length > 0);
-    const primaryAsset = isLive
-      ? [...rel.assets].sort((a, b) => detectAbi(a.name).rank - detectAbi(b.name).rank)[0]
-      : null;
-    const dlCount = totalDownloadsFor(rel);
-
-    const card = document.createElement("article");
-    card.className = "app-card";
-    card.innerHTML = `
-      <div class="card-top">
-        ${iconMarkup(app)}
-        <div class="badges">
-          ${isLive ? `<span class="badge badge-live">● LIVE</span>` : `<span class="badge badge-soon">COMING SOON</span>`}
-          ${isLive ? `<span class="badge badge-version">${escapeHtml(rel.version)}</span>` : ""}
-        </div>
-      </div>
-      <h3 class="app-title">${escapeHtml(app.name)}</h3>
-      <div class="app-cat">${escapeHtml(app.category)}</div>
-      <p class="app-desc">${escapeHtml(app.description)}</p>
-      ${
-        app.screenshots.length > 0
-          ? `<div class="shot-strip">
-              ${app.screenshots
-                .map(
-                  (s, idx) =>
-                    `<button type="button" class="shot-thumb" data-lightbox-app="${app.id}" data-lightbox-index="${idx}" aria-label="View ${escapeHtml(s.label)}">
-                      <img src="${s.url}" alt="${escapeHtml(s.label)}" loading="lazy" />
-                    </button>`
-                )
-                .join("")}
-            </div>`
-          : ""
-      }
-      <div class="feature-list">
-        ${app.features.map((f) => `<span class="feature-chip">${escapeHtml(f)}</span>`).join("")}
-      </div>
-      <div class="card-meta">
-        <span>${isLive ? `arm64: ${primaryAsset.sizeMB.toFixed(1)} MB` : app.publicRepo ? "Source Public" : "In Development"}</span>
-        <span>${isLive ? `${rel.date} • ${dlCount} DL` : "Release Pending"}</span>
-      </div>
-      <div class="card-actions">
-        ${
-          isLive
-            ? `<button class="btn btn-primary flex-1" type="button" data-open-download="${app.id}">Download APK</button>`
-            : `<button class="btn btn-disabled" type="button" disabled>Coming Soon</button>`
-        }
-        ${
-          app.publicRepo && app.repo
-            ? `<a class="btn btn-secondary" href="https://github.com/${OWNER}/${app.repo}" target="_blank" rel="noopener">GitHub</a>`
-            : ""
-        }
-      </div>
-    `;
-    appsGrid.appendChild(card);
+  if (filtered.length === 0) {
+    drawerList.innerHTML = `<p class="modal-desc" style="text-align:center;margin:16px 0">No matching apps found.</p>`;
+    return;
   }
 
-  attachSpotlight(appsGrid);
-  bindCardActions(appsGrid);
+  drawerList.innerHTML = filtered
+    .map(({ app, idx }) => {
+      const rel = releaseCache.get(app.id);
+      const isLive = Boolean(rel && rel.assets.length > 0);
+      return `
+        <div class="drawer-item ${idx === slideIndex ? "active" : ""}" style="--item-accent:${app.accentHex}" data-drawer-go="${idx}">
+          ${iconMarkup(app, "xs")}
+          <div class="drawer-item-body">
+            <strong>${escapeHtml(app.name)}</strong>
+            <span>${isLive ? `${escapeHtml(rel.version)} • ${totalDownloadsFor(rel)} DL` : "Coming Soon"}</span>
+          </div>
+          ${
+            isLive
+              ? `<button type="button" class="drawer-item-action dl" data-drawer-dl="${app.id}">APK</button>`
+              : `<span class="drawer-item-action">Soon</span>`
+          }
+        </div>
+      `;
+    })
+    .join("");
+
+  drawerList.querySelectorAll("[data-drawer-go]").forEach((row) => {
+    row.addEventListener("click", (e) => {
+      if (e.target.closest("[data-drawer-dl]")) return;
+      goToSlide(Number(row.dataset.drawerGo));
+      closeDrawer();
+    });
+  });
+  drawerList.querySelectorAll("[data-drawer-dl]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeDrawer();
+      openDownloadModal(btn.dataset.drawerDl);
+    });
+  });
 }
 
-function bindCardActions(scope) {
-  scope.querySelectorAll("[data-open-download]").forEach((btn) => {
-    btn.addEventListener("click", () => openDownloadModal(btn.dataset.openDownload));
-  });
-  scope.querySelectorAll("[data-lightbox-app]").forEach((btn) => {
-    btn.addEventListener("click", () => openLightbox(btn.dataset.lightboxApp, Number(btn.dataset.lightboxIndex || 0)));
+function isAutoplayRunning() {
+  return !overlayPaused && !document.hidden;
+}
+
+function syncProgressUI() {
+  const dots = sliderDots?.querySelectorAll(".slide-dot") || [];
+  dots.forEach((dot, i) => {
+    dot.classList.remove("running", "paused");
+    if (i === slideIndex) {
+      void dot.offsetWidth;
+      dot.classList.add(isAutoplayRunning() ? "running" : "paused");
+    }
   });
 }
+
+function restartTimer() {
+  clearTimeout(slideTimer);
+  syncProgressUI();
+  if (!isAutoplayRunning()) return;
+  slideTimer = setTimeout(() => {
+    goToSlide((slideIndex + 1) % APPS.length);
+  }, SLIDE_DURATION);
+}
+
+function goToSlide(nextIdx) {
+  const prevIdx = slideIndex;
+  slideIndex = (nextIdx + APPS.length) % APPS.length;
+
+  const slides = slidesViewport?.querySelectorAll(".app-slide") || [];
+  slides.forEach((el, i) => {
+    el.classList.remove("active", "prev-exit");
+    if (i === prevIdx && prevIdx !== slideIndex) el.classList.add("prev-exit");
+    if (i === slideIndex) el.classList.add("active");
+  });
+
+  const dots = sliderDots?.querySelectorAll(".slide-dot") || [];
+  dots.forEach((dot, i) => {
+    dot.classList.toggle("active", i === slideIndex);
+    dot.setAttribute("aria-selected", String(i === slideIndex));
+  });
+
+  drawerList?.querySelectorAll(".drawer-item").forEach((item) => {
+    item.classList.toggle("active", Number(item.dataset.drawerGo) === slideIndex);
+  });
+
+  applyAccent(slideIndex);
+  restartTimer();
+}
+
+function syncOverlayState() {
+  overlayPaused =
+    !lineupDrawer.classList.contains("hidden") ||
+    !downloadModal.classList.contains("hidden") ||
+    !installModal.classList.contains("hidden") ||
+    !lbModal.classList.contains("hidden");
+  document.body.style.overflow = overlayPaused ? "hidden" : "";
+  restartTimer();
+}
+
+// Drawer
+function openDrawer() {
+  renderDrawerList();
+  lineupDrawer.classList.remove("hidden");
+  lineupDrawer.setAttribute("aria-hidden", "false");
+  menuToggle?.setAttribute("aria-expanded", "true");
+  syncOverlayState();
+}
+
+function closeDrawer() {
+  lineupDrawer.classList.add("hidden");
+  lineupDrawer.setAttribute("aria-hidden", "true");
+  menuToggle?.setAttribute("aria-expanded", "false");
+  syncOverlayState();
+}
+
+menuToggle?.addEventListener("click", openDrawer);
+lineupDrawer.querySelectorAll("[data-close-drawer]").forEach((el) => el.addEventListener("click", closeDrawer));
+drawerSearch?.addEventListener("input", (e) => {
+  currentQuery = e.target.value;
+  renderDrawerList();
+});
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    currentFilter = btn.dataset.filter;
+    renderDrawerList();
+  });
+});
+
+// Install Modal
+document.getElementById("openInstallBtn")?.addEventListener("click", () => {
+  closeDrawer();
+  installModal.classList.remove("hidden");
+  syncOverlayState();
+});
+installModal.querySelectorAll("[data-close-install]").forEach((el) => {
+  el.addEventListener("click", () => {
+    installModal.classList.add("hidden");
+    syncOverlayState();
+  });
+});
 
 // Download Modal
-const modal = document.getElementById("downloadModal");
 const modalVersion = document.getElementById("modalVersion");
 const modalTitle = document.getElementById("modalTitle");
 const abiList = document.getElementById("abiList");
@@ -513,20 +513,17 @@ function openDownloadModal(appId) {
     })
     .join("");
 
-  modal.classList.remove("hidden");
-  document.body.style.overflow = "hidden";
-  modalPaused = true;
-  restartTimer();
+  downloadModal.classList.remove("hidden");
+  syncOverlayState();
 }
 
-function closeDownloadModal() {
-  modal.classList.add("hidden");
-  document.body.style.overflow = "";
-  modalPaused = false;
-  restartTimer();
-}
+downloadModal.querySelectorAll("[data-close-modal]").forEach((el) => {
+  el.addEventListener("click", () => {
+    downloadModal.classList.add("hidden");
+    syncOverlayState();
+  });
+});
 
-modal.querySelectorAll("[data-close-modal]").forEach((el) => el.addEventListener("click", closeDownloadModal));
 copyReleaseBtn?.addEventListener("click", async () => {
   if (!activeReleaseUrl) return;
   try {
@@ -538,7 +535,6 @@ copyReleaseBtn?.addEventListener("click", async () => {
 });
 
 // Lightbox
-const lbModal = document.getElementById("lightboxModal");
 const lbImg = document.getElementById("lightboxImg");
 const lbCaption = document.getElementById("lightboxCaption");
 const lbDots = document.getElementById("lightboxDots");
@@ -552,9 +548,7 @@ function openLightbox(appId, idx = 0) {
   lbIndex = (idx + lbSlides.length) % lbSlides.length;
   renderLightbox();
   lbModal.classList.remove("hidden");
-  document.body.style.overflow = "hidden";
-  modalPaused = true;
-  restartTimer();
+  syncOverlayState();
 }
 
 function renderLightbox() {
@@ -574,13 +568,6 @@ function renderLightbox() {
   });
 }
 
-function closeLightbox() {
-  lbModal.classList.add("hidden");
-  document.body.style.overflow = "";
-  modalPaused = false;
-  restartTimer();
-}
-
 document.getElementById("lbPrev")?.addEventListener("click", () => {
   lbIndex = (lbIndex - 1 + lbSlides.length) % lbSlides.length;
   renderLightbox();
@@ -589,54 +576,49 @@ document.getElementById("lbNext")?.addEventListener("click", () => {
   lbIndex = (lbIndex + 1) % lbSlides.length;
   renderLightbox();
 });
-lbModal.querySelectorAll("[data-close-lightbox]").forEach((el) => el.addEventListener("click", closeLightbox));
+lbModal.querySelectorAll("[data-close-lightbox]").forEach((el) => {
+  el.addEventListener("click", () => {
+    lbModal.classList.add("hidden");
+    syncOverlayState();
+  });
+});
+
+// Arrows, Keyboard & Swipe
+document.getElementById("slidePrev")?.addEventListener("click", () => goToSlide(slideIndex - 1));
+document.getElementById("slideNext")?.addEventListener("click", () => goToSlide(slideIndex + 1));
+document.addEventListener("visibilitychange", () => restartTimer());
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
-    if (!modal.classList.contains("hidden")) closeDownloadModal();
-    if (!lbModal.classList.contains("hidden")) closeLightbox();
+    if (!lbModal.classList.contains("hidden")) lbModal.classList.add("hidden");
+    else if (!downloadModal.classList.contains("hidden")) downloadModal.classList.add("hidden");
+    else if (!installModal.classList.contains("hidden")) installModal.classList.add("hidden");
+    else if (!lineupDrawer.classList.contains("hidden")) closeDrawer();
+    syncOverlayState();
+    return;
   }
   if (!lbModal.classList.contains("hidden")) {
     if (e.key === "ArrowLeft") { lbIndex = (lbIndex - 1 + lbSlides.length) % lbSlides.length; renderLightbox(); }
     if (e.key === "ArrowRight") { lbIndex = (lbIndex + 1) % lbSlides.length; renderLightbox(); }
-  } else if (modal.classList.contains("hidden")) {
-    if (e.key === "ArrowLeft") goToSlide(slideIndex - 1, true);
-    if (e.key === "ArrowRight") goToSlide(slideIndex + 1, true);
+  } else if (!overlayPaused) {
+    if (e.key === "ArrowLeft") goToSlide(slideIndex - 1);
+    if (e.key === "ArrowRight") goToSlide(slideIndex + 1);
   }
 });
 
-// Filters & Search
-document.querySelectorAll(".tab-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach((b) => {
-      b.classList.remove("active");
-      b.setAttribute("aria-selected", "false");
-    });
-    btn.classList.add("active");
-    btn.setAttribute("aria-selected", "true");
-    currentFilter = btn.dataset.filter;
-    renderApps();
-  });
-});
-
-searchInput.addEventListener("input", (e) => {
-  currentQuery = e.target.value;
-  renderApps();
-});
-
-// Scroll Reveal
-const io = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        io.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.1 }
-);
-document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+let touchStartX = 0;
+let touchStartY = 0;
+showcaseEl?.addEventListener("touchstart", (e) => {
+  touchStartX = e.changedTouches[0].clientX;
+  touchStartY = e.changedTouches[0].clientY;
+}, { passive: true });
+showcaseEl?.addEventListener("touchend", (e) => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+    goToSlide(dx < 0 ? slideIndex + 1 : slideIndex - 1);
+  }
+}, { passive: true });
 
 // Hydrate Live Releases
 async function hydrateLiveReleases() {
@@ -665,14 +647,14 @@ async function hydrateLiveReleases() {
       });
     })
   );
-  updateStats();
+  updateCounts();
   renderSlides();
-  renderApps();
+  renderDrawerList();
   restartTimer();
 }
 
-updateStats();
+updateCounts();
 renderSlides();
-renderApps();
+renderDrawerList();
 restartTimer();
 hydrateLiveReleases();
