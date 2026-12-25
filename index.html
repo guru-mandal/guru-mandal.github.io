@@ -28,8 +28,8 @@
         <span class="brand-text">ORVI<span class="brand-dot">.</span></span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#featured">Featured</a>
-        <a href="#apps">Apps</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#apps">All Apps</a>
         <a href="#why">Why Orvi</a>
         <a href="#install">Install</a>
       </nav>
@@ -45,80 +45,25 @@
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-layout">
-        <div class="hero-copy reveal">
-          <div class="status-pill">
-            <span class="pulse-dot"></span>
-            <span>Official Android Suite &bull; By Guru Mandal</span>
-          </div>
-          <h1>Crafted for speed.<br /><span class="gradient-text">Built without ads.</span></h1>
-          <p class="hero-sub">
-            A focused suite of Android apps for video, music, IPTV, reading &amp; private browsing — shipped straight from GitHub Releases with zero bloat and zero trackers.
-          </p>
-          <div class="hero-cta">
-            <a href="#apps" class="btn btn-primary btn-lg">
-              <span>Explore All Apps</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <a href="#featured" class="btn btn-glass btn-lg">Latest Releases</a>
-          </div>
-          <div class="hero-metrics">
-            <div class="metric">
-              <strong id="statAvailable">2</strong>
-              <span>Live Releases</span>
-            </div>
-            <div class="metric-div"></div>
-            <div class="metric">
-              <strong id="statTotalApps">5</strong>
-              <span>Orvi Apps</span>
-            </div>
-            <div class="metric-div"></div>
-            <div class="metric">
-              <strong id="statDownloads">244</strong>
-              <span>Downloads</span>
-            </div>
-            <div class="metric-div"></div>
-            <div class="metric">
-              <strong>0%</strong>
-              <span>Ads / Trackers</span>
-            </div>
-          </div>
-        </div>
+    <!-- Full-Screen Auto-Sliding App Showcase -->
+    <section class="fullscreen-slider" id="showcase" aria-roledescription="carousel" aria-label="Featured Orvi apps">
+      <div class="slider-glow" id="sliderGlow" aria-hidden="true"></div>
+      <div class="slides-viewport" id="slidesViewport"></div>
 
-        <!-- Real Phone Showcase -->
-        <div class="hero-visual reveal" aria-label="App screenshots preview">
-          <div class="phone-stage">
-            <button type="button" class="phone phone-back" data-lightbox-app="orvi-player-pro" data-lightbox-index="0" aria-label="Preview Orvi Player Pro">
-              <div class="phone-notch"></div>
-              <img src="https://raw.githubusercontent.com/guru-mandal/Orvi-Player-Pro/master/docs/screenshots/home.webp" alt="Orvi Player Pro screenshot" loading="eager" />
-            </button>
-            <button type="button" class="phone phone-front" data-lightbox-app="orvitube-pro" data-lightbox-index="0" aria-label="Preview OrviTube Pro">
-              <div class="phone-notch"></div>
-              <img src="https://raw.githubusercontent.com/guru-mandal/OrviTube-Pro/main/docs/screenshots/music-player.webp" alt="OrviTube Pro screenshot" loading="eager" />
-            </button>
-            <div class="float-badge float-top">
-              <span class="badge-dot"></span>
-              <span>arm64-v8a optimized</span>
-            </div>
-            <div class="float-badge float-bottom">
-              <span>Direct GitHub APK</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      <button class="slide-arrow slide-prev" id="slidePrev" type="button" aria-label="Previous app">&lsaquo;</button>
+      <button class="slide-arrow slide-next" id="slideNext" type="button" aria-label="Next app">&rsaquo;</button>
 
-    <!-- Flagship Spotlight -->
-    <section id="featured" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker mono">FLAGSHIPS</span>
-          <h2>Ready to install right now</h2>
-        </div>
-        <div class="flagship-grid" id="flagshipGrid"></div>
+      <div class="slider-controls">
+        <div class="slider-dots" id="sliderDots" role="tablist" aria-label="Choose app slide"></div>
+        <button class="autoplay-btn" id="autoplayToggle" type="button" aria-label="Pause auto-slide" title="Pause / Resume">
+          <span id="autoplayIcon">❚❚</span>
+        </button>
       </div>
+
+      <a href="#apps" class="scroll-cue" aria-label="Scroll to all apps">
+        <span>Scroll for all apps</span>
+        <span class="scroll-chevron">&darr;</span>
+      </a>
     </section>
 
     <!-- All Apps Directory -->

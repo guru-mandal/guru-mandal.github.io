@@ -1,4 +1,5 @@
 const OWNER = "guru-mandal";
+const SLIDE_DURATION = 5000;
 
 const APPS = [
   {
@@ -9,6 +10,9 @@ const APPS = [
     publicRepo: true,
     featured: true,
     accent: "linear-gradient(135deg, #ff2d3b 0%, #b91c1c 100%)",
+    accentHex: "#ff2d3b",
+    glow: "rgba(255, 45, 59, 0.32)",
+    glow2: "rgba(185, 28, 28, 0.16)",
     iconUrl: null,
     iconSvg: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12 8 5.2z"/></svg>`,
     description:
@@ -39,6 +43,9 @@ const APPS = [
     publicRepo: true,
     featured: true,
     accent: "linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)",
+    accentHex: "#3b82f6",
+    glow: "rgba(59, 130, 246, 0.32)",
+    glow2: "rgba(79, 70, 229, 0.16)",
     iconUrl: "https://raw.githubusercontent.com/guru-mandal/Orvi-Player-Pro/master/website/public/icon-192.png",
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none"/></svg>`,
     description:
@@ -70,6 +77,9 @@ const APPS = [
     publicRepo: true,
     featured: false,
     accent: "linear-gradient(135deg, #059669 0%, #0d9488 100%)",
+    accentHex: "#10b981",
+    glow: "rgba(16, 185, 129, 0.28)",
+    glow2: "rgba(13, 148, 136, 0.15)",
     iconUrl: null,
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
     description:
@@ -86,6 +96,9 @@ const APPS = [
     publicRepo: false,
     featured: false,
     accent: "linear-gradient(135deg, #7c3aed 0%, #ec4899 100%)",
+    accentHex: "#a855f7",
+    glow: "rgba(168, 85, 247, 0.3)",
+    glow2: "rgba(236, 72, 153, 0.16)",
     iconUrl: null,
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
     description:
@@ -102,6 +115,9 @@ const APPS = [
     publicRepo: false,
     featured: false,
     accent: "linear-gradient(135deg, #f97316 0%, #e11d48 100%)",
+    accentHex: "#f97316",
+    glow: "rgba(249, 115, 22, 0.3)",
+    glow2: "rgba(225, 29, 72, 0.16)",
     iconUrl: null,
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>`,
     description:
@@ -149,9 +165,20 @@ let currentQuery = "";
 let activeReleaseUrl = "";
 
 const appsGrid = document.getElementById("appsGrid");
-const flagshipGrid = document.getElementById("flagshipGrid");
+const showcaseEl = document.getElementById("showcase");
+const slidesViewport = document.getElementById("slidesViewport");
+const sliderDots = document.getElementById("sliderDots");
+const sliderGlow = document.getElementById("sliderGlow");
+const autoplayToggle = document.getElementById("autoplayToggle");
+const autoplayIcon = document.getElementById("autoplayIcon");
 const emptyState = document.getElementById("emptyState");
 const searchInput = document.getElementById("searchInput");
+
+let slideIndex = 0;
+let slideTimer = null;
+let userPaused = false;
+let hoverPaused = false;
+let modalPaused = false;
 
 function escapeHtml(str) {
   return String(str)
@@ -186,18 +213,16 @@ function totalDownloadsFor(rel) {
 function updateStats() {
   const liveCount = APPS.filter((a) => releaseCache.has(a.id)).length;
   const soonCount = APPS.length - liveCount;
-  const totalDl = APPS.reduce((acc, a) => acc + totalDownloadsFor(releaseCache.get(a.id)), 0);
-
-  document.getElementById("statAvailable").textContent = String(liveCount);
-  document.getElementById("statTotalApps").textContent = String(APPS.length);
-  document.getElementById("statDownloads").textContent = totalDl.toLocaleString();
-  document.getElementById("countAll").textContent = String(APPS.length);
-  document.getElementById("countLive").textContent = String(liveCount);
-  document.getElementById("countSoon").textContent = String(soonCount);
+  const elAll = document.getElementById("countAll");
+  const elLive = document.getElementById("countLive");
+  const elSoon = document.getElementById("countSoon");
+  if (elAll) elAll.textContent = String(APPS.length);
+  if (elLive) elLive.textContent = String(liveCount);
+  if (elSoon) elSoon.textContent = String(soonCount);
 }
 
 function attachSpotlight(container) {
-  container.querySelectorAll(".flagship-card, .app-card").forEach((card) => {
+  container.querySelectorAll(".app-card").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
       card.style.setProperty("--mx", `${e.clientX - r.left}px`);
@@ -206,51 +231,165 @@ function attachSpotlight(container) {
   });
 }
 
-function renderFlagships() {
-  const items = APPS.filter((a) => a.featured && releaseCache.has(a.id));
-  flagshipGrid.innerHTML = items
-    .map((app) => {
-      const rel = releaseCache.get(app.id);
-      const best = [...rel.assets].sort((a, b) => detectAbi(a.name).rank - detectAbi(b.name).rank)[0];
-      const shot = app.screenshots[0];
-      return `
-        <article class="flagship-card">
-          <div>
-            <div class="flagship-head">
-              ${iconMarkup(app, "sm")}
-              <div>
-                <div class="flagship-title">${escapeHtml(app.name)}</div>
-                <div class="flagship-meta">
-                  <span class="badge badge-live">● LIVE</span>
-                  <span class="badge badge-version">${escapeHtml(rel.version)}</span>
-                  <span class="badge badge-version">${best.sizeMB.toFixed(1)} MB</span>
-                </div>
-              </div>
-            </div>
-            <p class="flagship-desc">${escapeHtml(app.description)}</p>
-            <div class="card-actions">
-              <a class="btn btn-primary" href="${best.url}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-                <span>Get arm64 APK</span>
-              </a>
-              <button class="btn btn-secondary" type="button" data-open-download="${app.id}">All APKs</button>
-            </div>
+function renderSlides() {
+  if (!slidesViewport || !sliderDots) return;
+  slidesViewport.innerHTML = APPS.map((app, i) => {
+    const rel = releaseCache.get(app.id);
+    const isLive = Boolean(rel && rel.assets.length > 0);
+    const best = isLive
+      ? [...rel.assets].sort((a, b) => detectAbi(a.name).rank - detectAbi(b.name).rank)[0]
+      : null;
+    const dlCount = totalDownloadsFor(rel);
+    const shot = app.screenshots[0];
+    const numLabel = `${String(i + 1).padStart(2, "0")} / ${String(APPS.length).padStart(2, "0")}`;
+
+    return `
+      <article class="app-slide ${i === slideIndex ? "active" : ""}" style="--slide-accent:${app.accentHex}" data-slide-idx="${i}">
+        <div class="slide-copy">
+          <div class="slide-index">
+            <span class="slide-num">${numLabel}</span>
+            ${isLive ? `<span class="badge badge-live">● LIVE</span>` : `<span class="badge badge-soon">COMING SOON</span>`}
+            ${isLive ? `<span class="badge badge-version">${escapeHtml(rel.version)}</span>` : ""}
           </div>
+          <div class="slide-brand-row">
+            ${iconMarkup(app, "sm")}
+            <span class="slide-cat">${escapeHtml(app.category)}</span>
+          </div>
+          <h1 class="slide-title">${escapeHtml(app.name)}</h1>
+          <p class="slide-desc">${escapeHtml(app.description)}</p>
+          <div class="slide-features">
+            ${app.features.map((f) => `<span class="slide-chip">${escapeHtml(f)}</span>`).join("")}
+          </div>
+          <div class="slide-actions">
+            ${
+              isLive
+                ? `<a class="btn btn-primary btn-lg" style="background:${app.accent}" href="${best.url}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                    <span>Download arm64 APK</span>
+                  </a>
+                  <button class="btn btn-glass btn-lg" type="button" data-open-download="${app.id}">All APKs</button>`
+                : `<button class="btn btn-glass btn-lg" type="button" disabled style="opacity:0.65;cursor:not-allowed">Coming Soon</button>`
+            }
+            ${
+              app.publicRepo && app.repo
+                ? `<a class="btn btn-ghost btn-lg" href="https://github.com/${OWNER}/${app.repo}" target="_blank" rel="noopener">GitHub &nearr;</a>`
+                : ""
+            }
+          </div>
+          <div class="slide-meta-line">
+            ${isLive ? `arm64-v8a: ${best.sizeMB.toFixed(1)} MB &bull; ${rel.date} &bull; ${dlCount} downloads` : app.publicRepo ? "Public source &bull; Release pending" : "In active development"}
+          </div>
+        </div>
+
+        <div class="slide-visual">
           ${
             shot
-              ? `<button type="button" class="flagship-shot" data-lightbox-app="${app.id}" data-lightbox-index="0" aria-label="View ${escapeHtml(app.name)} screenshots">
-                  <img src="${shot.url}" alt="${escapeHtml(shot.label)}" loading="lazy" />
+              ? `<button type="button" class="slide-phone" data-lightbox-app="${app.id}" data-lightbox-index="0" aria-label="Preview ${escapeHtml(app.name)} screenshots">
+                  <div class="phone-notch"></div>
+                  <img src="${shot.url}" alt="${escapeHtml(shot.label)}" loading="${i < 2 ? "eager" : "lazy"}" />
                 </button>`
-              : ""
+              : `<div class="slide-showcase-card">
+                  <div class="slide-showcase-icon" style="background:${app.accent}">${app.iconSvg}</div>
+                  <strong>${escapeHtml(app.name)}</strong>
+                  <span>${app.publicRepo ? "OPEN SOURCE • COMING SOON" : "PRIVATE BUILD • COMING SOON"}</span>
+                </div>`
           }
-        </article>
-      `;
-    })
-    .join("");
+        </div>
+      </article>
+    `;
+  }).join("");
 
-  attachSpotlight(flagshipGrid);
-  bindCardActions(flagshipGrid);
+  sliderDots.innerHTML = APPS.map(
+    (app, i) =>
+      `<button type="button" class="slide-dot ${i === slideIndex ? "active" : ""}" style="--slide-accent:${app.accentHex};--slide-duration:${SLIDE_DURATION}ms" data-go-slide="${i}" role="tab" aria-label="Show ${escapeHtml(app.name)}" aria-selected="${i === slideIndex}"><span class="dot-fill"></span></button>`
+  ).join("");
+
+  sliderDots.querySelectorAll("[data-go-slide]").forEach((dot) => {
+    dot.addEventListener("click", () => goToSlide(Number(dot.dataset.goSlide), true));
+  });
+
+  bindCardActions(slidesViewport);
+  applySlideGlow(slideIndex);
+  syncAutoplayUI();
 }
+
+function applySlideGlow(idx) {
+  const app = APPS[idx];
+  if (!sliderGlow || !app) return;
+  sliderGlow.style.setProperty("--slide-glow", app.glow);
+  sliderGlow.style.setProperty("--slide-glow-2", app.glow2);
+}
+
+function isAutoplayActive() {
+  return !userPaused && !hoverPaused && !modalPaused && !document.hidden;
+}
+
+function syncAutoplayUI() {
+  if (autoplayIcon) autoplayIcon.textContent = userPaused ? "▶" : "❚❚";
+  if (autoplayToggle) autoplayToggle.setAttribute("aria-label", userPaused ? "Resume auto-slide" : "Pause auto-slide");
+  const dots = sliderDots?.querySelectorAll(".slide-dot") || [];
+  dots.forEach((dot, i) => {
+    dot.classList.remove("running", "paused");
+    if (i === slideIndex) {
+      // Restart CSS progress bar cleanly
+      void dot.offsetWidth;
+      dot.classList.add(isAutoplayActive() ? "running" : "paused");
+    }
+  });
+}
+
+function restartTimer() {
+  clearTimeout(slideTimer);
+  syncAutoplayUI();
+  if (!isAutoplayActive()) return;
+  slideTimer = setTimeout(() => {
+    goToSlide((slideIndex + 1) % APPS.length, false);
+  }, SLIDE_DURATION);
+}
+
+function goToSlide(nextIdx, fromUser = false) {
+  const prevIdx = slideIndex;
+  slideIndex = (nextIdx + APPS.length) % APPS.length;
+  const slides = slidesViewport?.querySelectorAll(".app-slide") || [];
+  slides.forEach((el, i) => {
+    el.classList.remove("active", "prev-exit");
+    if (i === prevIdx && prevIdx !== slideIndex) el.classList.add("prev-exit");
+    if (i === slideIndex) el.classList.add("active");
+  });
+  const dots = sliderDots?.querySelectorAll(".slide-dot") || [];
+  dots.forEach((dot, i) => {
+    dot.classList.toggle("active", i === slideIndex);
+    dot.setAttribute("aria-selected", String(i === slideIndex));
+  });
+  applySlideGlow(slideIndex);
+  if (fromUser || isAutoplayActive()) restartTimer();
+}
+
+document.getElementById("slidePrev")?.addEventListener("click", () => goToSlide(slideIndex - 1, true));
+document.getElementById("slideNext")?.addEventListener("click", () => goToSlide(slideIndex + 1, true));
+autoplayToggle?.addEventListener("click", () => {
+  userPaused = !userPaused;
+  restartTimer();
+});
+
+showcaseEl?.addEventListener("mouseenter", () => { hoverPaused = true; restartTimer(); });
+showcaseEl?.addEventListener("mouseleave", () => { hoverPaused = false; restartTimer(); });
+document.addEventListener("visibilitychange", () => restartTimer());
+
+// Touch swipe support on full-screen slider
+let touchStartX = 0;
+let touchStartY = 0;
+showcaseEl?.addEventListener("touchstart", (e) => {
+  touchStartX = e.changedTouches[0].clientX;
+  touchStartY = e.changedTouches[0].clientY;
+}, { passive: true });
+showcaseEl?.addEventListener("touchend", (e) => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+    goToSlide(dx < 0 ? slideIndex + 1 : slideIndex - 1, true);
+  }
+}, { passive: true });
 
 function renderApps() {
   const q = currentQuery.trim().toLowerCase();
@@ -376,11 +515,15 @@ function openDownloadModal(appId) {
 
   modal.classList.remove("hidden");
   document.body.style.overflow = "hidden";
+  modalPaused = true;
+  restartTimer();
 }
 
 function closeDownloadModal() {
   modal.classList.add("hidden");
   document.body.style.overflow = "";
+  modalPaused = false;
+  restartTimer();
 }
 
 modal.querySelectorAll("[data-close-modal]").forEach((el) => el.addEventListener("click", closeDownloadModal));
@@ -410,6 +553,8 @@ function openLightbox(appId, idx = 0) {
   renderLightbox();
   lbModal.classList.remove("hidden");
   document.body.style.overflow = "hidden";
+  modalPaused = true;
+  restartTimer();
 }
 
 function renderLightbox() {
@@ -432,6 +577,8 @@ function renderLightbox() {
 function closeLightbox() {
   lbModal.classList.add("hidden");
   document.body.style.overflow = "";
+  modalPaused = false;
+  restartTimer();
 }
 
 document.getElementById("lbPrev")?.addEventListener("click", () => {
@@ -452,12 +599,10 @@ document.addEventListener("keydown", (e) => {
   if (!lbModal.classList.contains("hidden")) {
     if (e.key === "ArrowLeft") { lbIndex = (lbIndex - 1 + lbSlides.length) % lbSlides.length; renderLightbox(); }
     if (e.key === "ArrowRight") { lbIndex = (lbIndex + 1) % lbSlides.length; renderLightbox(); }
+  } else if (modal.classList.contains("hidden")) {
+    if (e.key === "ArrowLeft") goToSlide(slideIndex - 1, true);
+    if (e.key === "ArrowRight") goToSlide(slideIndex + 1, true);
   }
-});
-
-// Wire hero phone preview clicks
-document.querySelectorAll(".phone-stage [data-lightbox-app]").forEach((btn) => {
-  btn.addEventListener("click", () => openLightbox(btn.dataset.lightboxApp, Number(btn.dataset.lightboxIndex || 0)));
 });
 
 // Filters & Search
@@ -521,11 +666,13 @@ async function hydrateLiveReleases() {
     })
   );
   updateStats();
-  renderFlagships();
+  renderSlides();
   renderApps();
+  restartTimer();
 }
 
 updateStats();
-renderFlagships();
+renderSlides();
 renderApps();
+restartTimer();
 hydrateLiveReleases();
